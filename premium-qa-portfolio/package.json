@@ -1,0 +1,21 @@
+{
+  "name": "premium-qa-portfolio",
+  "version": "1.0.0",
+  "description": "Premium QA Automation Engineer Portfolio with Admin Panel",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 8000"
+  },
+  "keywords": [
+    "portfolio",
+    "qa-engineer",
+    "automation-testing",
+    "glassmorphism",
+    "admin-panel"
+  ],
+  "author": "Mallikarjun S K",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}

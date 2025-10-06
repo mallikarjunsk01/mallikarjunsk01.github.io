@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mallikarjun S K | Senior QA Automation Engineer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+    <!-- Cursor Follower -->
+    <div class="cursor-dot" data-cursor-dot></div>
+    <div class="cursor-outline" data-cursor-outline></div>
+
+    <!-- Admin Panel Toggle (Hidden by default) -->
+    <button class="admin-toggle" id="adminToggle" title="Admin Panel">
+        <i class="fas fa-cog"></i>
+    </button>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <h3><i class="fas fa-shield-alt"></i> Admin Panel</h3>
+            <button class="admin-close" id="adminClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="admin-content">
+            <div class="admin-auth" id="adminAuth">
+                <h4>Admin Authentication</h4>
+                <input type="password" id="adminPassword" placeholder="Enter admin password">
+                <button id="adminLogin">Login</button>
+                <small>Default password: admin123</small>
+            </div>
+            <div class="admin-dashboard" id="adminDashboard" style="display: none;">
+                <div class="admin-nav">
+                    <button class="admin-nav-btn active" data-tab="content">Content</button>
+                    <button class="admin-nav-btn" data-tab="skills">Skills</button>
+                    <button class="admin-nav-btn" data-tab="projects">Projects</button>
+                    <button class="admin-nav-btn" data-tab="contact">Contact</button>
+                </div>
+
+                <!-- Content Tab -->
+                <div class="admin-tab active" id="content-tab">
+                    <h5>Edit Profile Content</h5>
+                    <div class="form-group">
+                        <label>Hero Title</label>
+                        <input type="text" id="heroTitle" value="Hi, I'm Mallikarjun S K">
+                    </div>
+                    <div class="form-group">
+                        <label>Hero Subtitle</label>
+                        <input type="text" id="heroSubtitle" value="Senior QA Automation Engineer">
+                    </div>
+                    <div class="form-group">
+                        <label>Hero Description</label>
+                        <textarea id="heroDescription" rows="4">Experienced automation engineer with 6+ years specializing in Java Selenium, RestAssured API, and Cucumber BDD frameworks. Currently at Dell EMC, delivering high-quality automation solutions for IoT applications.</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>About Me</label>
+                        <textarea id="aboutContent" rows="6">I am an experienced Automation Engineer with a proven track record of delivering high-quality automation solutions. Over the past 6 years, I have successfully implemented various automation frameworks, tools, and techniques across enterprise applications in storage and IoT domains.</textarea>
+                    </div>
+                    <button class="admin-btn" onclick="updateContent()">Update Content</button>
+                </div>
+
+                <!-- Skills Tab -->
+                <div class="admin-tab" id="skills-tab">
+                    <h5>Manage Skills</h5>
+                    <div class="form-group">
+                        <label>Add New Skill</label>
+                        <input type="text" id="newSkill" placeholder="Enter skill name">
+                        <select id="skillCategory">
+                            <option value="programming">Programming</option>
+                            <option value="frameworks">Frameworks</option>
+                            <option value="tools">Tools & Platforms</option>
+                            <option value="testing">Testing Types</option>
+                        </select>
+                        <button class="admin-btn" onclick="addSkill()">Add Skill</button>
+                    </div>
+                    <div class="skills-list" id="skillsList">
+                        <!-- Skills will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Projects Tab -->
+                <div class="admin-tab" id="projects-tab">
+                    <h5>Manage Projects</h5>
+                    <div class="form-group">
+                        <label>Project Title</label>
+                        <input type="text" id="projectTitle" placeholder="Project name">
+                    </div>
+                    <div class="form-group">
+                        <label>Project Domain</label>
+                        <input type="text" id="projectDomain" placeholder="e.g., Storage Domain | Enterprise Application">
+                    </div>
+                    <div class="form-group">
+                        <label>Project Description</label>
+                        <textarea id="projectDescription" rows="4" placeholder="Project description"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Technologies (comma separated)</label>
+                        <input type="text" id="projectTech" placeholder="Java Selenium, RestAssured, Cucumber BDD">
+                    </div>
+                    <button class="admin-btn" onclick="addProject()">Add Project</button>
+                    <div class="projects-list" id="projectsList">
+                        <!-- Projects will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Contact Tab -->
+                <div class="admin-tab" id="contact-tab">
+                    <h5>Update Contact Information</h5>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="contactEmail" value="kmallikarjuns01@gmail.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="contactPhone" value="+91 8904515793">
+                    </div>
+                    <div class="form-group">
+                        <label>LinkedIn URL</label>
+                        <input type="url" id="contactLinkedIn" value="https://www.linkedin.com/in/mallikarjun-kalyani-531125148">
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" id="contactLocation" value="Bangalore, India">
+                    </div>
+                    <button class="admin-btn" onclick="updateContact()">Update Contact</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="loader">
+            <div class="loader-inner">
+                <div class="loader-circle"></div>
+                <div class="loader-text">Loading</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Particle Background -->
+    <div class="particles-container" id="particles-js"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="brand-text">Mallikarjun S K</span>
+                <div class="brand-line"></div>
+            </div>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
+                    <div class="theme-toggle-track">
+                        <div class="theme-toggle-thumb">
+                            <i class="fas fa-sun"></i>
+                            <i class="fas fa-moon"></i>
+                        </div>
+                    </div>
+                </button>
+
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg">
+            <div class="hero-gradient"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title" id="heroTitleDisplay">
+                        <span class="title-line">Hi, I'm</span>
+                        <span class="title-line highlight">Mallikarjun S K</span>
+                    </h1>
+                    <h2 class="hero-subtitle" id="heroSubtitleDisplay">
+                        Senior QA Automation Engineer
+                    </h2>
+                    <p class="hero-description" id="heroDescriptionDisplay">
+                        Experienced automation engineer with 6+ years specializing in Java Selenium, 
+                        RestAssured API, and Cucumber BDD frameworks. Currently at Dell EMC, 
+                        delivering high-quality automation solutions for IoT applications.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn btn-primary">
+                            <span>Get In Touch</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/mallikarjun-kalyani-531125148" target="_blank" class="btn btn-secondary">
+                            <i class="fab fa-linkedin"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-avatar">
+                        <div class="avatar-bg"></div>
+                        <div class="avatar-content">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="avatar-decoration">
+                            <div class="decoration-ring"></div>
+                            <div class="decoration-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">About Me</h2>
+                <div class="section-subtitle">Get to know me better</div>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <div class="text-content" id="aboutContentDisplay">
+                        <p>I am an experienced Automation Engineer with a proven track record of delivering 
+                        high-quality automation solutions. Over the past 6 years, I have successfully 
+                        implemented various automation frameworks, tools, and techniques across enterprise 
+                        applications in storage and IoT domains.</p>
+
+                        <p>My expertise includes comprehensive test automation using Java, Selenium WebDriver, 
+                        RestAssured API, NeoLoad, and Cucumber BDD. I have deep understanding of the full 
+                        system development lifecycle and excel at integrating automation with CI/CD pipelines 
+                        using GitLab and Jenkins.</p>
+                    </div>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">6+</div>
+                            <div class="stat-label">Years Experience</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-label">Projects Completed</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">Client Satisfaction</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual">
+                    <div class="about-card">
+                        <div class="card-content">
+                            <h4>Professional Focus</h4>
+                            <ul class="focus-list">
+                                <li><i class="fas fa-check-circle"></i> Test Automation</li>
+                                <li><i class="fas fa-check-circle"></i> API Testing</li>
+                                <li><i class="fas fa-check-circle"></i> CI/CD Integration</li>
+                                <li><i class="fas fa-check-circle"></i> Performance Testing</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Technical Skills</h2>
+                <div class="section-subtitle">Technologies I work with</div>
+            </div>
+            <div class="skills-grid" id="skillsGrid">
+                <!-- Skills will be dynamically loaded -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Professional Experience</h2>
+                <div class="section-subtitle">My career journey</div>
+            </div>
+            <div class="experience-timeline">
+                <div class="timeline-line"></div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <div class="marker-inner"></div>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3>Software Engineer 2</h3>
+                            <h4>Dell EMC</h4>
+                            <span class="timeline-date">November 2021 - Present</span>
+                        </div>
+                        <div class="timeline-body">
+                            <p>Leading automation implementation for ESRS IoT application using cutting-edge technologies.</p>
+                            <ul>
+                                <li>Lead automation implementation for ESRS IoT application using Java Selenium and RestAssured API</li>
+                                <li>Integrated Sealights AI platform with PCF services, reducing testing time significantly</li>
+                                <li>Implemented POJO and Enum classes in Cucumber BDD framework improving flexibility</li>
+                                <li>Automated Git workflow with CI/CD integration using GitLab</li>
+                                <li>Integrated Dynatrace for comprehensive debugging and reporting</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <div class="marker-inner"></div>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3>Software Engineer IT</h3>
+                            <h4>Affluent Global Service (Client: Dell EMC)</h4>
+                            <span class="timeline-date">December 2019 - November 2021</span>
+                        </div>
+                        <div class="timeline-body">
+                            <p>Implemented comprehensive automation solutions and established DevOps practices.</p>
+                            <ul>
+                                <li>Implemented UI automation using Java Selenium with TestNG frameworks</li>
+                                <li>Established Test API for DevOps CI/CD implementation</li>
+                                <li>Delivered comprehensive QA testing reports evaluating product readiness</li>
+                                <li>Collaborated with development team for risk management and issue resolution</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <div class="marker-inner"></div>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3>Test Engineer</h3>
+                            <h4>Diksha Technologies Private Limited</h4>
+                            <span class="timeline-date">March 2019 - November 2019</span>
+                        </div>
+                        <div class="timeline-body">
+                            <p>Started career with foundational automation and testing experience.</p>
+                            <ul>
+                                <li>Implemented Selenium framework using Page Object Model</li>
+                                <li>Conducted automation testing for Web and API applications</li>
+                                <li>Performed end-to-end manual testing including smoke and regression testing</li>
+                                <li>Executed SQL database testing for data validation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Featured Projects</h2>
+                <div class="section-subtitle">Some of my best work</div>
+            </div>
+            <div class="projects-grid" id="projectsGrid">
+                <!-- Projects will be dynamically loaded -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Get In Touch</h2>
+                <div class="section-subtitle">Let's work together</div>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-description">
+                        <p>I'm currently open to new opportunities and collaborations. 
+                        Feel free to reach out if you'd like to discuss automation testing, 
+                        CI/CD practices, or potential projects.</p>
+                    </div>
+                    <div class="contact-methods" id="contactMethods">
+                        <!-- Contact methods will be dynamically loaded -->
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm" class="form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" name="name" required>
+                                <label>Your Name</label>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" name="email" required>
+                                <label>Your Email</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" name="subject" required>
+                            <label>Subject</label>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" rows="6" required></textarea>
+                            <label>Your Message</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <span>Send Message</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-text">
+                    <p>&copy; 2025 Mallikarjun S K. All rights reserved.</p>
+                </div>
+                <div class="footer-social">
+                    <a href="https://www.linkedin.com/in/mallikarjun-kalyani-531125148" target="_blank" title="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="mailto:kmallikarjuns01@gmail.com" title="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="tel:+918904515793" title="Phone">
+                        <i class="fas fa-phone"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
